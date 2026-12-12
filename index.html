@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>safeswl — บันทึกการแกะของและ debug</title>
+<meta name="description" content="บันทึกจริงเรื่อง debug GraphQL, authorization ของ JWT, และการแกะ resolver ที่พัง โดย safeswl">
+<meta name="author" content="safeswl">
+<meta property="og:title" content="safeswl — บันทึกการแกะของและ debug">
+<meta property="og:description" content="บันทึกที่ค้นหาเจอได้เรื่อง GraphQL, JWT authz, และ resolver forensics">
+<meta property="og:type" content="website">
+<style>
+  :root{--bg:#0f1115;--card:#1b2230;--fg:#e6edf3;--mut:#9aa7b8;--acc:#4f9cff;--acc2:#3fb950}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans Thai","Segoe UI",Roboto,sans-serif;line-height:1.75}
+  .wrap{max-width:820px;margin:0 auto;padding:48px 20px 80px}
+  header{border-bottom:1px solid #2a3342;padding-bottom:28px;margin-bottom:36px}
+  h1{font-size:2rem;margin:0 0 8px}
+  h1 span{color:var(--acc)}
+  .tag{color:var(--mut);font-size:.98rem}
+  a{color:var(--acc);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .note{background:#12261a;border:1px solid var(--acc2);border-radius:10px;padding:14px 18px;color:#b7e4c0;font-size:.92rem;margin-bottom:32px}
+  article{background:var(--card);border:1px solid #2a3342;border-radius:12px;padding:24px 26px;margin-bottom:22px}
+  article h2{margin:0 0 10px;font-size:1.25rem}
+  article h2 a{color:var(--fg)}
+  article p{color:var(--mut);margin:0 0 14px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tags span{background:#243044;color:#9fc4ff;font-size:.8rem;padding:3px 10px;border-radius:20px}
+  footer{margin-top:48px;color:var(--mut);font-size:.88rem;border-top:1px solid #2a3342;padding-top:20px}
+  code{background:#243044;padding:2px 6px;border-radius:5px;font-size:.92em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span>safeswl</span> — บันทึกการแกะของและ debug</h1>
+    <div class="tag">GraphQL · authorization ของ JWT · แกะ resolver · เครื่องมือพอร์ทัล</div>
+  </header>
+
+  <div class="note">ทุกบทความใช้ชื่อ ID และ token สมมติ งานวิศวะจริง แต่ตัวบุคคลแต่งขึ้น</div>
+
+  <article>
+    <h2><a href="../writeups/01-not-authorized-password.md">token ถูกแล้วทำไมยังขึ้น NOT_AUTHORIZED</a></h2>
+    <p>JWT อาจถูกต้องแต่ยังถูกปฏิเสธอยู่ดี การแยกแยะระหว่าง <code>authentication</code> (มึงคือใคร) กับ <code>authorization</code> (role ของมึงทำอะไรได้บ้าง) — และทำไมการรีเฟรช token ซ้ำ ๆ ไม่มีทางแก้การถูกปฏิเสธจาก role guard</p>
+    <div class="tags"><span>graphql</span><span>jwt</span><span>authz</span><span>debugging</span></div>
+  </article>
+
+  <article>
+    <h2><a href="../writeups/02-dead-resolver.md">แกะ resolver ที่ตายแล้วใน GraphQL</a></h2>
+    <p>query ค้นหาพังฝั่งเซิร์ฟเวอร์ด้วย <code>ReferenceError</code> แทนที่จะยอมแพ้ ให้แผนที่ว่าฟีเจอร์ต้องการอะไรจริง introspect หาฟิลด์ที่แทนที่ฟิลด์ null แล้วประกอบ query ที่หายขึ้นใหม่จาก query ที่ยังใช้ได้</p>
+    <div class="tags"><span>graphql</span><span>reverse-engineering</span><span>api</span></div>
+  </article>
+
+  <footer>
+    <p>โดย <a href="https://github.com/safeswl">@safeswl</a> · <a href="../README.md">repo</a></p>
+  </footer>
+</div>
+</body>
+</html>

@@ -46,7 +46,7 @@ flow การล็อกอิน แล้วก็บั๊กเงีย�
 
 ## ติดต่อ
 
-- GitHub: [@safeswl](https://github.com/safeswl)
+- GitHub: [@safeswl](https://github.com/safe4888)
 - พร้อมทำงานร่วมเรื่อง debug API, auth flow, เครื่องมือพอร์ทัล
 
 ---
